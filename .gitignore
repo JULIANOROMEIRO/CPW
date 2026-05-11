@@ -1,0 +1,30 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache/options directory
+.vs/
+
+# NuGet packages
+packages/
+*.nupkg
+
+# Third-party binaries (blocked by GitHub push protection)
+ParaCopiarAoSistema/site/cpu-z/cpuz_x32.exe
+ParaCopiarAoSistema/site/cpu-z/cpuz_x64.exe
+ParaCopiarAoSistema/site/cpu-z/cpu-z/cpuz_x32.exe
+ParaCopiarAoSistema/site/cpu-z/cpu-z/cpuz_x64.exe
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+Desktop.ini
+

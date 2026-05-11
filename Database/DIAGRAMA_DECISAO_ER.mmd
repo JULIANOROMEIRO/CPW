@@ -1,0 +1,138 @@
+%% Diagrama ER — Compuword Workstation / instalador
+%% Renderizar em: https://mermaid.live ou extensão Mermaid no VS Code
+%% MySQL/MariaDB + SQL Server: mesma lógica; scripts em schema_mariadb.sql e schema_sqlserver.sql
+
+erDiagram
+    cliente {
+        INT id PK "AUTO"
+        VARCHAR nome "NOT NULL"
+        VARCHAR documento "CPF_CNPJ opcional"
+        VARCHAR email "NULL"
+        VARCHAR telefone "NULL"
+        VARCHAR observacoes "NULL"
+        DATETIME criado_em
+        DATETIME atualizado_em
+    }
+
+    maquina {
+        INT id PK "AUTO"
+        VARCHAR installation_id UK "fingerprint app"
+        VARCHAR machine_guid "NULL registro Windows"
+        VARCHAR bios_serial "NULL"
+        VARCHAR chassis_serial "NULL"
+        DATETIME primeiro_contato_em
+        DATETIME ultimo_contato_em
+    }
+
+    ordem_servico {
+        VARCHAR os_numero PK "OS"
+        INT cliente_id FK "NOT NULL"
+        VARCHAR status "aberta|fechada"
+        VARCHAR descricao "NULL"
+        DATETIME aberto_em
+        DATETIME fechado_em "NULL"
+    }
+
+    os_maquina {
+        INT id PK "AUTO"
+        VARCHAR os_numero FK
+        INT maquina_id FK
+        DATETIME data_vinculo
+        BIT ativo "1=vigente"
+    }
+
+    sessao_execucao {
+        BIGINT id PK "AUTO"
+        VARCHAR os_numero FK
+        INT maquina_id FK
+        DATETIME iniciado_em
+        DATETIME finalizado_em "NULL"
+        VARCHAR versao_app "NULL"
+    }
+
+    interacao {
+        BIGINT id PK "AUTO"
+        BIGINT sessao_id FK
+        VARCHAR tipo_evento "install|validacao|relatorio|..."
+        VARCHAR status "sucesso|falha|aviso"
+        VARCHAR mensagem "NULL resumo"
+        DATETIME criado_em
+    }
+
+    produto_software {
+        INT id PK "AUTO"
+        VARCHAR codigo UK "winrar|chrome|..."
+        VARCHAR nome_exibicao "NOT NULL"
+    }
+
+    maquina_produto_inventario {
+        INT id PK "AUTO"
+        INT maquina_id FK
+        INT produto_id FK
+        VARCHAR versao_detetada "NULL"
+        DATETIME detetado_em
+        VARCHAR fonte "registry|varredura"
+    }
+
+    sessao_instalacao {
+        BIGINT id PK "AUTO"
+        BIGINT sessao_id FK
+        INT produto_id FK
+        BIT sucesso
+        BIT faltava_antes "1=faltava antes da sessao"
+        INT exit_code "NULL"
+        DATETIME executado_em
+    }
+
+    relatorio_hardware {
+        BIGINT id PK "AUTO"
+        BIGINT sessao_id FK
+        VARCHAR os_numero "denorm consulta"
+        INT maquina_id "denorm consulta"
+        VARCHAR processador "NULL"
+        INT ram_gb "NULL"
+        INT disco_gb "NULL"
+        VARCHAR gpu "NULL"
+        VARCHAR sistema_operacional "NULL"
+        VARCHAR arquitetura "NULL"
+        VARCHAR placa_mae "NULL"
+        DATETIME coletado_em
+    }
+
+    relatorio_cpuz {
+        BIGINT id PK "AUTO"
+        BIGINT sessao_id FK
+        VARCHAR os_numero "denorm"
+        INT maquina_id "denorm"
+        VARCHAR caminho_arquivo "NULL"
+        VARCHAR sha256 "NULL"
+        BIGINT tamanho_bytes "NULL"
+        LONGTEXT conteudo_texto "NULL MySQL"
+        DATETIME gerado_em
+    }
+
+    relatorio_sensor {
+        BIGINT id PK "AUTO"
+        BIGINT sessao_id FK
+        VARCHAR os_numero "denorm"
+        INT maquina_id "denorm"
+        VARCHAR nome_sensor
+        DECIMAL valor
+        VARCHAR unidade "C|RPM|..."
+        VARCHAR fonte "WMI|OHM|..."
+        DATETIME criado_em
+    }
+
+    cliente ||--o{ ordem_servico : "cliente_id"
+    ordem_servico ||--o{ os_maquina : "os_numero"
+    maquina ||--o{ os_maquina : "maquina_id"
+    ordem_servico ||--o{ sessao_execucao : "os_numero"
+    maquina ||--o{ sessao_execucao : "maquina_id"
+    sessao_execucao ||--o{ interacao : "sessao_id"
+    sessao_execucao ||--o{ sessao_instalacao : "sessao_id"
+    sessao_execucao ||--o{ relatorio_hardware : "sessao_id"
+    sessao_execucao ||--o{ relatorio_cpuz : "sessao_id"
+    sessao_execucao ||--o{ relatorio_sensor : "sessao_id"
+    produto_software ||--o{ sessao_instalacao : "produto_id"
+    produto_software ||--o{ maquina_produto_inventario : "produto_id"
+    maquina ||--o{ maquina_produto_inventario : "maquina_id"

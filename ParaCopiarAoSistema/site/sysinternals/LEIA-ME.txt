@@ -1,0 +1,16 @@
+FERRAMENTAS SYSINTERNALS - BAIXAR E COLOCAR AQUI
+================================================
+
+O MainInstaller procura estes arquivos no site (fs/programas ou softwares.compuword.com.br/programas).
+Eles NÃO estão em Ferramentas1. Baixe dos links oficiais e coloque nesta pasta:
+
+1. Disk2vhd.zip
+   https://download.sysinternals.com/files/Disk2vhd.zip
+
+2. Autoruns.zip
+   https://download.sysinternals.com/files/Autoruns.zip
+
+3. ProcessExplorer.zip
+   https://download.sysinternals.com/files/ProcessExplorer.zip
+
+Depois copie esta pasta "sysinternals" (com os 3 arquivos .zip) para a raiz do site de programas.

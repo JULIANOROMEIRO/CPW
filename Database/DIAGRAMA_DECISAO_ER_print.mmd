@@ -1,0 +1,123 @@
+%% Export PDF: mmdc -i DIAGRAMA_DECISAO_ER_print.mmd -o DIAGRAMA_DECISAO_ER.pdf
+erDiagram
+    cliente {
+        int id PK
+        string nome
+        string documento
+        string email
+        string telefone
+        string observacoes
+        datetime criado_em
+        datetime atualizado_em
+    }
+    maquina {
+        int id PK
+        string installation_id UK
+        string machine_guid
+        string bios_serial
+        string chassis_serial
+        datetime primeiro_contato_em
+        datetime ultimo_contato_em
+    }
+    ordem_servico {
+        string os_numero PK
+        int cliente_id FK
+        string status
+        string descricao
+        datetime aberto_em
+        datetime fechado_em
+    }
+    os_maquina {
+        int id PK
+        string os_numero FK
+        int maquina_id FK
+        datetime data_vinculo
+        boolean ativo
+    }
+    sessao_execucao {
+        bigint id PK
+        string os_numero FK
+        int maquina_id FK
+        datetime iniciado_em
+        datetime finalizado_em
+        string versao_app
+    }
+    interacao {
+        bigint id PK
+        bigint sessao_id FK
+        string tipo_evento
+        string status
+        string mensagem
+        datetime criado_em
+    }
+    produto_software {
+        int id PK
+        string codigo UK
+        string nome_exibicao
+    }
+    maquina_produto_inventario {
+        int id PK
+        int maquina_id FK
+        int produto_id FK
+        string versao_detetada
+        datetime detetado_em
+        string fonte
+    }
+    sessao_instalacao {
+        bigint id PK
+        bigint sessao_id FK
+        int produto_id FK
+        boolean sucesso
+        boolean faltava_antes
+        int exit_code
+        datetime executado_em
+    }
+    relatorio_hardware {
+        bigint id PK
+        bigint sessao_id FK
+        string os_numero
+        int maquina_id
+        string processador
+        int ram_gb
+        int disco_gb
+        string gpu
+        string sistema_operacional
+        string arquitetura
+        string placa_mae
+        datetime coletado_em
+    }
+    relatorio_cpuz {
+        bigint id PK
+        bigint sessao_id FK
+        string os_numero
+        int maquina_id
+        string caminho_arquivo
+        string sha256
+        bigint tamanho_bytes
+        string conteudo_texto
+        datetime gerado_em
+    }
+    relatorio_sensor {
+        bigint id PK
+        bigint sessao_id FK
+        string os_numero
+        int maquina_id
+        string nome_sensor
+        float valor
+        string unidade
+        string fonte
+        datetime criado_em
+    }
+    cliente ||--o{ ordem_servico : cliente_id
+    ordem_servico ||--o{ os_maquina : os_numero
+    maquina ||--o{ os_maquina : maquina_id
+    ordem_servico ||--o{ sessao_execucao : os_numero
+    maquina ||--o{ sessao_execucao : maquina_id
+    sessao_execucao ||--o{ interacao : sessao_id
+    sessao_execucao ||--o{ sessao_instalacao : sessao_id
+    sessao_execucao ||--o{ relatorio_hardware : sessao_id
+    sessao_execucao ||--o{ relatorio_cpuz : sessao_id
+    sessao_execucao ||--o{ relatorio_sensor : sessao_id
+    produto_software ||--o{ sessao_instalacao : produto_id
+    produto_software ||--o{ maquina_produto_inventario : produto_id
+    maquina ||--o{ maquina_produto_inventario : maquina_id

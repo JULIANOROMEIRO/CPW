@@ -1,0 +1,39 @@
+PASTA PARA CÓPIA AO SISTEMA
+============================
+
+Esta pasta contém os arquivos identificados nos logs que não foram encontrados
+e que existem em Ferramentas1, mais instruções para o que falta.
+
+ESTRUTURA
+---------
+
+1. site/
+   Arquivos para copiar ao site de programas (http://fs/programas ou
+   https://softwares.compuword.com.br/programas):
+
+   - cpu-z/     = CPU-Z (copiado de Ferramentas1). O MainInstaller procura
+                  por arquivos com "cpu-z" ou "cpuz" no nome.
+   
+   - sysinternals/ = LEIA-ME.txt com links para baixar Disk2vhd.zip,
+                    Autoruns.zip e ProcessExplorer.zip (não estão em
+                    Ferramentas1). Baixe e coloque os .zip lá.
+
+2. scripts/
+   Scripts para copiar em \\techad\Programas\script (ou C:\Compuword\Script\Scripts):
+
+   - OEMSetup.ps1
+   - OEMSetup.bat
+   - SetWallpaper.bat
+   - SetWallpaper.ps1
+   - RemoveDefaultApps.ps1
+   - 2.Install Apps.cmd
+
+   Estes apareceram como "não encontrados" no log 13207_InstallLog.txt.
+
+DESTINO FINAL
+-------------
+
+site\cpu-z\     -> copiar para  fs/programas/cpu-z/  (ou softwares.compuword.com.br/programas/cpu-z/)
+site\sysinternals\ (após baixar os .zip) -> copiar para  fs/programas/sysinternals/
+
+scripts\        -> copiar para  \\techad\Programas\script\Scripts\  (ou equivalente)
